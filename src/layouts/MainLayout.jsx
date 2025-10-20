@@ -5,8 +5,11 @@ import LatestNews from '../components/LatestNews';
 import Navbar from '../components/Navbar';
 import LeftAside from '../components/HomeLayout/LeftAside';
 import RightAside from '../components/HomeLayout/RightAside';
+import { useNavigation } from 'react-router';
+import Loading from '../Pages/Loading';
 
 const MainLayout = () => {
+    const { state } = useNavigation()
     return (
         <div>
             <Header></Header>
@@ -21,7 +24,7 @@ const MainLayout = () => {
                     <LeftAside />
                 </aside>
                 <section className="main_nav col-span-6">
-                    <Outlet />
+                    {state == 'loading' ? <Loading /> : <Outlet />}
                 </section>
                 <aside className='col-span-3 sticky top-0 h-fit'>
                     <RightAside />
