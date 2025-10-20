@@ -2,6 +2,11 @@ import { createBrowserRouter } from "react-router";
 import MainLayout from "../layouts/MainLayout";
 import Home from "../Pages/Home";
 import Category from "../Pages/Category";
+import AuthLayout from "../layouts/AuthLayout";
+import Login from "../Pages/Login";
+import Register from "../Pages/Register";
+import NewsDetails from "../Pages/NewsDetails";
+import PrivateRoute from "../provider/PrivateRoute";
 
 export const router = createBrowserRouter([
     {
@@ -18,5 +23,26 @@ export const router = createBrowserRouter([
                 loader: () => fetch('/news.json')
             }
         ]
+    },
+    {
+        path: '/auth',
+        element: <AuthLayout />,
+        children: [
+            {
+                path: '/auth/login',
+                element: <Login />
+            },
+            {
+                path: '/auth/register',
+                element: <Register />
+            }
+        ]
+    },
+    {
+        path: '/news-details/:id',
+        element: <PrivateRoute>
+            <NewsDetails />
+        </PrivateRoute>,
+        loader: () => fetch('/news.json')
     }
 ])

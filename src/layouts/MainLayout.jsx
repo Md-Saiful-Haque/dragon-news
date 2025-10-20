@@ -17,13 +17,13 @@ const MainLayout = () => {
                 <Navbar />
             </nav>
             <main className='max-w-[1200px] mx-auto grid grid-cols-12 mt-16 gap-6'>
-                <aside className='col-span-3'>
+                <aside className='col-span-3 sticky top-0 h-fit'>
                     <LeftAside />
                 </aside>
                 <section className="main_nav col-span-6">
                     <Outlet />
                 </section>
-                <aside className='col-span-3'>
+                <aside className='col-span-3 sticky top-0 h-fit'>
                     <RightAside />
                 </aside>
             </main>
